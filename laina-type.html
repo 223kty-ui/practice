@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAINA · Type studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1100px;padding:4vw;background:#faf8f4;color:#271e22;font:14px/1.6 'Malgun Gothic',sans-serif}
+header,section,footer{border-top:1px solid #bdb4ae;padding:18px 0}
+header,b,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header{letter-spacing:2px;font:15px Georgia}
+h1{font:normal clamp(38px,6vw,78px)/1 Georgia;letter-spacing:-.05em;margin:25px 0}
+input,button{font:inherit;accent-color:#8a324e}
+button,input[type=text]{border:1px solid #c6bdb6;border-radius:5px;padding:8px 12px;background:transparent;color:inherit}
+button{cursor:pointer}button:hover,button:focus{background:#efdce1}
+input[type=text]{flex:1;min-width:180px;background:white}
+nav{justify-content:flex-start;margin:10px 0 24px}
+label{display:flex;gap:8px;align-items:center}
+input[type=range]{width:120px}
+a,small,output{color:#88334e}
+section a{font:22px Georgia;text-decoration:none}
+.stage{display:grid;place-items:center;overflow:hidden;min-height:128px;margin:10px 0;background:#f0ebe3}
+.word{white-space:pre;line-height:1.3;transform-origin:center;grid-area:1/1}
+.stage{grid-template-columns:minmax(0,1fr)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:15px}
+summary{cursor:pointer}small{font-size:13px}
+</style>
+<header><span>LAINA / TYPE STUDIES</span><span>01 &nbsp; ROMAN CAPITALS</span></header>
+<h1>Letterform studies</h1>
+<p>영문 대문자를 입력하고 O의 폭, P의 열린 부분, R의 다리와 W의 교차점을 비교해 봐. 긴 문구는 화면에 맞춰 작아져.</p>
+<div class="row"><input type="text" id="phrase" aria-label="비교할 문구" maxlength="48" value="LUCKY DRAW"><button id="reset">초기화</button></div>
+<nav id="samples"></nav>
+<p><label>내 폰트로 비교 <input id="files" type="file" multiple accept=".woff2,.woff,.ttf,.otf" style="max-width:100%"></label>
+<small>파일은 브라우저에서만 열려. 유료 서체는 웹 사용 권한이 있는 파일로 테스트해 줘.</small></p>
+<main></main>
+<footer>
+<b>유료 후보 · <a href="https://fonts.adobe.com/fonts/trajan" target="_blank" rel="noopener">Trajan 3 ↗</a></b>
+<p>Adobe Fonts에서 Trajan 3 Regular를 웹 프로젝트에 추가했다면 임베드 링크의 7자리 프로젝트 ID를 입력해 봐. 이 페이지에만 연결돼.</p>
+<div class="row"><input id="kit" type="text" placeholder="예시  abc1234" aria-label="Adobe Fonts 프로젝트 ID" maxlength="7"><button id="connect">Trajan 비교 추가</button></div>
+<p id="notice" role="status"></p>
+<small>Google Fonts와 Adobe Fonts는 인터넷 연결이 필요해. 로드에 실패한 서체는 다른 글꼴로 대체하지 않아.</small>
+</footer>
+<script>
+const $=s=>document.querySelector(s),phrase=$('#phrase'),cards=[]
+const sheet=url=>new Promise((resolve,reject)=>{
+ const link=document.createElement('link')
+ link.rel='stylesheet';link.href=url;link.onload=resolve;link.onerror=reject
+ document.head.append(link)
+})
+for(const t of ['LUCKY DRAW','PRE-ORDER','A SCENTED BLOOM','SPECIAL GIFT','LAINA','SELECTED WORK']){
+ const btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>{phrase.value=t;refresh()};$('#samples').append(btn)
+}
+function refresh(){cards.forEach(c=>c.draw())}
+phrase.oninput=refresh;window.onresize=refresh
+$('#reset').onclick=()=>{phrase.value='LUCKY DRAW';cards.forEach(c=>c.reset());refresh()}
+function add(name,font,width,url,source,local=false){
+ const box=document.createElement('section')
+ box.innerHTML='<div class="row"><a target="_blank" rel="noopener"></a><label>가로폭 <input type="range" min="32" max="100"><output></output></label></div><div class="stage"><small role="status">불러오는 중…</small><span class="word" hidden></span></div><details hidden><summary>적용 코드 보기</summary><pre></pre></details>'
+ $('main').append(box)
+ const get=s=>box.querySelector(s),slider=get('input'),word=get('span'),msg=get('small')
+ get('a').href=url;get('a').textContent=name+' ↗';slider.value=width
+ word.style.fontFamily='"'+font+'"'
+ function draw(){
+  const k=slider.value/100
+  get('output').textContent=slider.value+'%'
+  word.textContent=phrase.value.toUpperCase()||'LAINA'
+  word.style.fontSize='100px'
+  const fit=(get('.stage').clientWidth-24)/Math.max(1,word.offsetWidth*k)
+  word.style.fontSize=Math.min(112,100*fit)+'px'
+  const head=local instanceof File?'<style>\n@font-face { font-family: "'+font+'"; src: url("./fonts/'+encodeURIComponent(local.name)+'"); }':'<link rel="stylesheet" href="'+source+'">\n<style>'
+  get('pre').textContent=local===true?'설치된 PC에서만 확인하는 견본이야. 공개 사이트에 사용하려면 웹폰트 라이선스를 확인해.':
+   head+'\n.laina-title {\n  display: inline-block;\n  font-family: "'+font+'", serif;\n  font-weight: 400;\n  font-size: clamp(32px, 8vw, 120px);\n  white-space: nowrap;\n  transform: scaleX('+k+');\n  transform-origin: left center;\n}\n</style>\n<h1 class="laina-title">LAINA</h1>'
+  word.style.transform='scaleX('+k+')'
+ }
+ cards.push({draw,reset:()=>slider.value=width});slider.oninput=draw;draw()
+ async function load(){
+  try{
+   if(local){const face=new FontFace(font,local instanceof File?await local.arrayBuffer():'local("Felix Titling")');document.fonts.add(await face.load())}
+   else await sheet(source)
+   const faces=await document.fonts.load('400 80px "'+font+'"','LUCKY DRAW')
+   if(!faces.length)throw Error()
+   msg.hidden=true;word.hidden=false;get('details').hidden=false;draw()
+  }catch{msg.textContent=local?'이 PC에서 찾을 수 없는 글꼴이야.':'로드 실패 · 인터넷 연결 또는 웹 프로젝트 설정을 확인해 줘.'}
+ }
+ load()
+ return box
+}
+for(const [name,w] of [['Cinzel',46],['Forum',53],['Marcellus',49]]){
+ add(name,name,w,'https://fonts.google.com/specimen/'+name,'https://fonts.googleapis.com/css2?family='+name+'&display=swap')
+}
+add('Felix Titling · PC 비교용','LocalFelix',48,'https://learn.microsoft.com/en-us/typography/font-list/felix-titling','',true)
+let paid
+let count=0
+$('#files').onchange=e=>{
+ for(const file of e.target.files){
+  const box=add(file.name,'Sample'+(++count),50,'#','',file)
+  box.querySelector('a').removeAttribute('href')
+  box.querySelector('a').textContent=file.name
+  $('main').prepend(box)
+ }
+ e.target.value=''
+}
+$('#connect').onclick=()=>{
+ const id=$('#kit').value.trim()
+ if(!/^[a-z0-9]{7}$/.test(id)){$('#notice').textContent='영문 소문자와 숫자로 된 7자리를 입력해 줘.';return}
+ if(paid){location.reload();return}
+ $('#notice').textContent=''
+ paid=add('Trajan 3','trajan-pro-3',46,'https://fonts.adobe.com/fonts/trajan','https://use.typekit.net/'+id+'.css')
+ $('#connect').textContent='연결 초기화';paid.scrollIntoView({block:'center'})
+}
+</script>
+</html>

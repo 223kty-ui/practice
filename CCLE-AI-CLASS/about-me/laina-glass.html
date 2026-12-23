@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAINA — Glass Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9fc;color:#181419;font:500 15px Arial,sans-serif;letter-spacing:-.04em;overflow:hidden}
+main{height:100svh;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 60%,var(--glow,#ffd7eb),transparent 64%),linear-gradient(145deg,#fffefd,#fff8fb 55%,#f7f4ff)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:3.3%;right:3.3%;pointer-events:none}
+header{top:4.2%}footer{bottom:5%}button,a{pointer-events:auto;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
+.logo{font:bold 32px Arial;letter-spacing:-2.6px;display:flex;align-items:center;gap:8px}.logo svg{width:32px;height:32px}
+.mid{position:absolute;left:50%;transform:translateX(-50%)}.time{font:12px 'Courier New';letter-spacing:.01em;white-space:nowrap}.time:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#fb79ad;margin-right:8px}
+nav,button,.palette{display:flex;align-items:center;gap:10px}nav{gap:30px}button{min-height:36px}
+.bars{width:25px;height:8px;border-block:1.5px solid}
+.role{font-size:clamp(20px,2.1vw,34px);line-height:1.04;letter-spacing:-.055em}
+.role small{display:block;font-size:14px;letter-spacing:-.025em;margin-top:9px}
+.down{display:grid;place-items:center;border-radius:50%;border:1px solid;width:58px;height:58px;transition:.3s}.down:hover{background:#191519;color:white}
+.palette{gap:12px}.palette button{border-radius:50%;width:26px;min-height:26px;background:linear-gradient(135deg,white 3%,var(--c) 60%,#fff 105%);box-shadow:inset 0 0 2px #37323a55}
+[aria-pressed=true]{outline:1px solid;outline-offset:4px}
+dialog{margin:0 0 0 auto;border:0;width:min(440px,100%);height:100%;max-height:none;max-width:none;padding:36px;background:#fff9fd;color:inherit}dialog::backdrop{background:#25132144;backdrop-filter:blur(8px)}dialog button{margin-left:auto}dialog a{display:block;font-size:38px;letter-spacing:-.06em;padding:18px 0;border-bottom:1px solid #ddd}dialog a:hover{color:#af417a}
+@media(max-width:700px){.time{display:none}header,footer{left:5%;right:5%}nav{gap:16px}.down{width:42px;height:42px}.palette{gap:10px}.palette button{width:21px;min-height:21px}.role{font-size:17px;max-width:40%}.role small{font-size:11px}.logo{font-size:27px}.logo svg{width:27px}}
+@media(max-height:480px){.down{width:36px;height:36px}.role{font-size:16px}.role small{margin-top:4px}}
+</style>
+<main>
+<canvas aria-label="LAINA — interactive glass L" tabindex="0"></canvas>
+<header>
+<div class="logo"><svg viewBox="-18 -18 36 36" fill="currentColor" aria-hidden="true"><defs><ellipse id="petal" cy="-8.5" rx="4.2" ry="9"/></defs><use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/><circle r="3" fill="white"/></svg>Laina</div>
+<div class="time mid">SEOUL, KR &nbsp; <span id="clock"></span></div>
+<nav><button id="lang" aria-label="Change language"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/></svg><span>EN</span></button><button id="menu"><span>Menu</span><i class="bars"></i></button></nav>
+</header>
+<footer><div class="role"><span>Digital Designer</span><small>Based in Seoul, Korea</small></div>
+<a class="down mid" href="index.html#about" aria-label="About me"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2v21m-9-9 9 9 9-9"/></svg></a>
+<div class="palette"><button aria-label="Rose" aria-pressed="true" style="--c:#ff89b9"></button><button aria-label="Lavender" aria-pressed="false" style="--c:#af99ff"></button><button aria-label="Silver" aria-pressed="false" style="--c:#abb3be"></button></div></footer>
+</main>
+<dialog><button onclick="this.closest('dialog').close()">Close　✕</button><a href="index.html#about">About Me</a><a href="index.html#journey">My Journey</a><a href="index.html#love">Things I Love</a><a href="index.html#future">Design & Future</a></dialog>
+<script>
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d',{willReadFrequently:true});
+const time=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'});
+time();setInterval(time,10000);
+$('#menu').onclick=()=>$('dialog').showModal();
+let language=0;
+$('#lang').onclick=()=>{
+ const labels=[['EN','Menu','Digital Designer','Based in Seoul, Korea','Close','About Me','My Journey','Things I Love','Design & Future'],['KR','메뉴','디지털 디자이너','서울, 대한민국','닫기','소개','나의 여정','좋아하는 것들','디자인과 미래'],['JP','メニュー','デジタルデザイナー','韓国・ソウル','閉じる','自己紹介','これまでの歩み','好きなもの','デザインと未来']][language=(language+1)%3];
+ document.documentElement.lang=['en','ko','ja'][language];
+ document.querySelectorAll('nav span,.role span,.role small,dialog button,dialog a').forEach((e,i)=>e.textContent=labels[i]+(i===4?'　✕':''));
+};
+let hue=0;
+document.querySelectorAll('.palette button').forEach((el,i)=>el.onclick=()=>{
+ $('.palette [aria-pressed=true]').setAttribute('aria-pressed',false);el.setAttribute('aria-pressed',true);hue=i;
+ $('main').style.setProperty('--glow',['#ffd7eb','#e3d7ff','#dae4ef'][i]);draw();
+});
+// A cubic centreline in object space. The fourth coordinate controls the nib width.
+const knots=[
+ [-112,-46,-52,9],
+ [-50,-3,-55,24],[139,-174,-55,32],[75,-223,-20,33],
+ [13,-268,9,35],[-33,-118,35,39],[-44,-2,46,37],
+ [-55,123,58,34],[-120,210,0,30],[-173,181,-15,24],
+ [-228,150,-25,25],[-161,80,-40,27],[-76,116,-33,35],
+ [22,154,-10,40],[140,266,36,29],[207,89,57,5]
+];
+const curve=[];
+for(let i=0;i<knots.length-1;i+=3)for(let j=0;j<=60;j++){
+ if(i&&j===0)continue;
+ let t=j/60,u=1-t;
+ curve.push(knots[i].map((v,k)=>u*u*u*v+3*u*u*t*knots[i+1][k]+3*u*t*t*knots[i+2][k]+t*t*t*knots[i+3][k]));
+}
+let W,H,S,X,Y,tex,frame,depth,box,angle=0,tilt=0,tx=0,ty=0;
+function resize(){
+ const r=Math.min(devicePixelRatio,1900/innerWidth,1600/innerHeight);
+ W=bg.width=canvas.width=Math.round(innerWidth*r);H=bg.height=canvas.height=Math.round(innerHeight*r);
+ X=W/2;Y=H*.505;S=Math.min(W*.00143,H*.00151);
+ b.fillStyle='#171418';b.textBaseline='alphabetic';
+ const size=W*.34;b.font='500 '+size+'px Arial';
+ const letters=[...'LAINA'],gap=-.048*size,width=letters.reduce((a,c)=>a+b.measureText(c).width,0)+gap*4;
+ b.save();b.translate(X,Y);b.scale(W*.917/width,Math.min(1.12,H*.335/(size*.69)));
+ let pos=-width/2;for(const c of letters){b.fillText(c,pos,b.measureText('H').actualBoundingBoxAscent/2);pos+=b.measureText(c).width+gap}
+ b.restore();tex=b.getImageData(0,0,W,H).data;
+ box=[Math.max(0,Math.floor(X-387*S)),Math.max(0,Math.floor(Y-301*S))];
+ frame=ctx.createImageData(W-box[0]*2,H-box[1]*2);depth=new Float32Array(frame.width*frame.height);draw();
+}
+// Rasterize the visible tube surface with a depth buffer. Interpolate the
+// reflected studio strip lights and the refracted type coordinates separately.
+function triangle(a,b,c){
+ const w=frame.width,h=frame.height,d=frame.data;
+ const dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+ if(Math.abs(det)<.001)return;
+ const left=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),right=Math.min(w-1,Math.max(a[0],b[0],c[0]));
+ const top=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1]))),bottom=Math.min(h-1,Math.max(a[1],b[1],c[1]));
+ for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
+ const u=((x-a[0])*ey-(y-a[1])*ex)/det,v=((y-a[1])*dx-(x-a[0])*dy)/det,t=1-u-v;
+ if(u<-.00001||v<-.00001||t<-.00001)continue;
+ let p=y*w+x,z=t*a[2]+u*b[2]+v*c[2];if(depth[p]>z)continue;depth[p]=z;
+ const q=(Math.floor(t*a[3]+u*b[3]+v*c[3])+W*Math.floor(t*a[4]+u*b[4]+v*c[4]))*4+3;
+ const k=(t*a[8]+u*b[8]+v*c[8])*(2*tex[q]+tex[q+8]+tex[q-8]+tex[q+W*8]+tex[q-W*8]||0)/1530;
+ p*=4;d[p]=t*a[5]+u*b[5]+v*c[5]-k*185;d[p+1]=t*a[6]+u*b[6]+v*c[6]-k*172;d[p+2]=t*a[7]+u*b[7]+v*c[7]-k*155;d[p+3]=255;
+ }
+}
+const bell=x=>Math.exp(-x*x);
+function draw(){
+ const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const pts=curve.map(([x,y,z,r])=>{let zz=z*ca-x*sa;return [x*ca+z*sa+Math.min(127,W*.081/S),y*ct-zz*st+13,y*st+zz*ct,r]});
+ depth.fill(-999);frame.data.fill(0);
+ let last;
+ for(let i=0;i<pts.length;i++){
+ const [x,y,z,r]=pts[i],a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,pts.length-1)];
+ let dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+ const row=[],phase=nx*.46+ny*.69+angle*.74+tilt*.4+Math.sin(i*.035)*.23;
+ for(let j=0;j<=80;j++){
+ const f=j/40-1,n=Math.sin(f*1.57),c=Math.cos(f*1.57),edge=Math.abs(n);
+ const px=X+(x+nx*n*r)*S,py=Y+(y+ny*n*r)*S;
+ const l=f+.32*phase,glint=bell((l+.39)*34)+bell((l-.56)*27)+bell((edge-.956)*90);
+ const light=bell((l+.32)*6)*.85+bell((l-.47)*9)*.66+glint;
+ const dark=bell((l+.51)*19)*.64+bell((l-.69)*24)*.55+bell((edge-.88)*22)*.65+bell((edge-.976)*54)*.65;
+ const tint=.47+.39*Math.sin(i*.039+f*4+angle*2)+.29*edge;
+ const cool=bell((l-.17)*5)*(.55+.45*ny);
+ let red=255-15*tint-51*cool,green=235-99*tint-6*cool,blue=249-39*tint+28*cool;
+ if(hue===1){red-=64*tint;green+=7*tint;blue+=47*tint}
+ if(hue===2){red-=51*tint;green+=43*tint;blue+=7*tint}
+ const shade=dark*164+edge**5*42,shine=light*103;
+ const bend=S*r*(n*(1.05+.28*edge)+phase*.39);
+ row.push([px-box[0],py-box[1],z+r*c,px-nx*bend+S*angle*82,py-ny*bend-S*tilt*82,red-shade+shine,green-shade*1.09+shine,blue-shade*.94+shine,(1-.75*edge)*Math.max(0,1.06-light*.77)]);
+ if(last&&j){triangle(last[j-1],last[j],row[j]);triangle(last[j-1],row[j-1],row[j])}
+ }
+ last=row;
+ }
+ ctx.clearRect(0,0,W,H);ctx.drawImage(bg,0,0);
+ const layer=draw.layer||(draw.layer=document.createElement('canvas'));
+ if(layer.width!==frame.width||layer.height!==frame.height){layer.width=frame.width;layer.height=frame.height}
+ layer.getContext('2d').putImageData(frame,0,0);
+ ctx.drawImage(layer,...box);
+ for(const [i,off,size] of [[71,-.5,24],[107,.58,12],[230,-.55,16],[270,.45,22]]){
+ const [x,y,z,r]=pts[i],p=pts[i+1],theta=Math.atan2(p[1]-y,p[0]-x);
+ ctx.save();ctx.translate(X+S*(x-r*off*Math.sin(theta)),Y+S*(y+r*off*Math.cos(theta)));
+ const s=S*size*(1+.24*Math.sin(angle*9+i));ctx.rotate(.16+tilt);ctx.fillStyle='white';ctx.shadowBlur=s*.4;ctx.shadowColor='white';
+ ctx.beginPath();ctx.moveTo(0,-s);for(let k=0;k<4;k++){ctx.quadraticCurveTo(0,0,s,0);ctx.rotate(Math.PI/2)}ctx.fill();ctx.restore()
+ }
+}
+let running=false;
+function tick(){
+ angle+=(tx-angle)*.24;tilt+=(ty-tilt)*.24;draw();
+ running=Math.abs(tx-angle)+Math.abs(ty-tilt)>.003;if(running)requestAnimationFrame(tick);
+}
+function move(x,y){tx=x;ty=y;if(!running){running=true;requestAnimationFrame(tick)}}
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+canvas.onpointermove=e=>{if(!reduced.matches||e.buttons)move((e.clientX/innerWidth-.5)*.82,(e.clientY/innerHeight-.5)*.54)};
+canvas.onpointerleave=()=>move(0,0);
+canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();move(({ArrowLeft:-.35,ArrowRight:.35})[e.key]||0,({ArrowUp:-.22,ArrowDown:.22})[e.key]||0)}else if(e.key==='Escape')move(0,0)};
+window.onresize=resize;resize();
+</script>
+</html>

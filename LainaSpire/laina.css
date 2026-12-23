@@ -1,0 +1,15 @@
+﻿@font-face {
+  font-family: "Laina Spire";
+  src: url("./LainaSpire-Regular.woff2") format("woff2"),
+       url("./LainaSpire-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.laina-title {
+  font-family: "Laina Spire", serif;
+  font-weight: 400;
+  font-kerning: normal;
+  font-synthesis: none;
+  line-height: 1.08;
+}

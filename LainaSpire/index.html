@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAINA SPIRE — 영문 서체 견본</title>
+<link rel="stylesheet" href="./laina.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#261b21;--paper:#fcf7ee;--rose:#812440;--line:#baa7a2}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 Arial,'Malgun Gothic',sans-serif}
+main{max-width:1320px;margin:auto;padding:24px 5vw}
+header,footer,nav,.controls,label{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:16px}
+a{color:inherit;text-underline-offset:4px}
+header b{color:var(--rose)}
+h1{margin:2.2vw 0 0;text-align:center;color:var(--rose);font-size:min(19vw,246px);letter-spacing:.015em}
+nav{justify-content:center;padding:14px 0 26px}
+button,input{color:inherit;font:inherit;accent-color:var(--rose)}
+button{font-size:11px;letter-spacing:.04em;background:none;border:1px solid var(--line);padding:8px 13px;border-radius:24px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#stage{background:#f3e1df;display:grid;place-items:center;min-height:clamp(158px,22vw,300px);padding:20px 0;overflow:hidden;grid-template-columns:minmax(0,1fr)}
+#show{white-space:pre;text-align:center;padding-left:var(--track);letter-spacing:var(--track)}
+.controls{margin:16px 0 30px}
+input[type=text]{background:none;flex:1;min-width:180px;border:0;border-bottom:1px solid var(--line);padding:10px 0}
+output{min-width:50px;font-variant-numeric:tabular-nums}
+#alphabet{border-block:1px solid var(--line);font-size:min(11vw,136px);text-align:center;padding:3vw 0}
+#alphabet div:nth-child(3){color:var(--rose);font-size:.78em;margin-top:12px}
+#marks{text-align:center;font-size:min(5.4vw,65px);padding:22px 0}
+footer{border-bottom:0;border-top:1px solid var(--line);padding:18px 0}
+p{font-size:13px}#warn{color:var(--rose)}
+@media(max-width:680px){nav{gap:6px}button{font-size:10px;padding:6px 9px}input[type=text]{flex-basis:100%}header,footer{font-size:10px}h1{margin:30px 0 10px}}
+</style>
+<main>
+<header><b>LAINA &nbsp; / &nbsp; TYPE STUDY</b><span>DISPLAY REGULAR &nbsp; · &nbsp; 01</span></header>
+<h1 class="laina-title">LAINA SPIRE</h1>
+<nav aria-label="견본 문구"></nav>
+<div id="stage"><div id="show" class="laina-title">LUCKY DRAW</div></div>
+<div class="controls">
+<input aria-label="영문 문구" type="text" id="phrase" value="LUCKY DRAW" maxlength="54" spellcheck="false">
+<label>자간 <input type="range" id="space" min="-5" max="120" value="0"><output>0 em</output></label>
+<button id="reset">초기화</button></div>
+<p role="status" id="warn" hidden></p>
+<div id="alphabet" class="laina-title"><div>ABCDEFGHIJKLM</div><div>NOPQRSTUVWXYZ</div><div>0123456789 &amp; 5%</div></div>
+<div id="marks" class="laina-title">! ? . , : ; ' " · • … / - – — + = ( ) [ ] # * _</div>
+<footer><span>LAINA SPIRE / 1.0</span><a download href="LainaSpire-Regular.woff2">WEB ↓ WOFF2</a><a download href="LainaSpire-Regular.ttf">DESKTOP ↓ TTF</a></footer>
+<p>제목용 영문 대문자 서체야. 소문자도 대문자 모양으로 보여. 위에 있는 글자와 기호 외에는 시스템 서체로 표시될 수 있어.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s),phrase=$('#phrase'),space=$('#space'),show=$('#show')
+for(const t of ['LUCKY DRAW','PRE-ORDER','A SCENTED BLOOM','SPECIAL GIFT','LAINA','SELECTED WORK']){
+ const b=document.createElement('button');b.textContent=t;b.onclick=()=>{phrase.value=t;draw()};$('nav').append(b)
+}
+function draw(){
+ const tracking=space.value/1000+'em'
+ $('output').value=tracking
+ show.style.setProperty('--track',tracking)
+ show.textContent=phrase.value
+ show.style.fontSize='120px'
+ show.style.fontSize=Math.min(220,innerWidth*.19,120*$('#stage').clientWidth*.9/Math.max(1,show.getBoundingClientRect().width))+'px'
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===phrase.value?'true':'false'))
+}
+phrase.oninput=space.oninput=window.onresize=draw
+$('#reset').onclick=()=>{phrase.value='LUCKY DRAW';space.value=0;draw()}
+draw()
+document.fonts.load('100px "Laina Spire"').then(f=>{if(!f.length)throw Error();draw()}).catch(()=>{$('#warn').hidden=false;$('#warn').textContent='서체를 불러오지 못했어. 압축을 모두 풀고 index.html을 열어 줘.'})
+</script>
+</html>

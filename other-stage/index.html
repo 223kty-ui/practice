@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE OTHER STAGE — Four Scenes</title>
+<style>
+@font-face{font-family:Spire;src:url(type.woff2)}
+*{box-sizing:border-box}body{margin:0;--pad:3.2vw;--paper:#faf9f6;background:var(--paper);color:#131210;font:500 15px Arial,"Malgun Gothic",sans-serif;letter-spacing:-.025em}button,a{background:none;border:0;color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit;text-decoration:none;padding:0}a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}svg,img{display:block;width:100%;fill:currentColor}
+header,.line,.labels,.nav,.foot{display:flex;align-items:center;justify-content:space-between}header{margin:0 var(--pad);height:78px;border-bottom:1px solid;display:grid;grid-template-columns:1fr auto 1fr;font-weight:600;font-size:14px}header a:first-child.logo{width:126px}nav{display:flex;gap:3vw}.lang{justify-self:end;display:flex;gap:12px}.lang button:not(.active){color:#787774}.entry{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:auto var(--pad);height:calc(82svh - 78px);min-height:390px;font-size:clamp(19px,1.75vw,38px);font-weight:500;letter-spacing:-.044em}.entry span:last-child{text-align:right}h1{width:min(39vw,54svh);margin:0}.gallery{margin:0 var(--pad);display:grid;grid-template-columns:repeat(4,1fr);gap:1.15vw;border-top:1px solid}
+.tile{text-align:left}.tile:hover{text-decoration:none}.labels{height:64px;gap:14px;font-size:clamp(11px,.93vw,18px);font-weight:bold}.labels b{font:normal 34px Spire}.labels span{flex:1}.labels i{font:22px Arial}.photo{display:block;aspect-ratio: .9;position:relative;overflow:hidden;background:#ddd}.photo img{position:absolute;height:100%;object-fit:cover;transition:transform .6s}.tile:hover img{transform:scale(1.045)}
+.photo.p0 img,.photo.p2 img{height:133%;bottom:0}.photo.p1 img{height:126%;top:0}.photo.p3 img{height:213%;top:-54%}
+.story{text-align:center;margin:12vw auto;padding:0 6%;max-width:1300px}.story p{font-size:clamp(25px,3vw,58px);line-height:1.12;letter-spacing:-.046em;text-wrap:balance;word-break:keep-all}.story small,.tag{font:24px Spire;letter-spacing:0;background:#141311;color:white;padding:4px 10px 2px;display:inline-block}
+.events,footer{margin:0 var(--pad)}h2,h3{font:normal clamp(78px,10vw,220px)/.94 Spire;margin:0;letter-spacing:-.03em}.events .line{align-items:end;padding-bottom:18px;border-bottom:1px solid}.events .line span{font-size:16px;margin-bottom:6px}
+details{border-bottom:1px solid #99968e}summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:3vw;padding:24px 0;font-size:clamp(17px,2vw,32px)}summary::-webkit-details-marker{display:none}summary b{font:normal 38px Spire}summary:after{content:'+';margin-left:auto}details[open] summary:after{content:'−'}details p{max-width:600px;line-height:1.5;margin:0 0 35px calc(3vw + 30px);font-size:17px}
+footer{margin-top:12vw}.foot{border-top:1px solid;padding:18px 0;font-size:14px}.end{padding:2vw 0}
+dialog{width:100%;height:100%;max-height:none;max-width:none;margin:0;padding:0;border:none;background:var(--paper);color:inherit}body:has(dialog[open]){overflow:hidden}.spread{display:grid;grid-template-columns:50% 50%;min-height:100%}.art{position:relative;background:#111}.art img{position:absolute;height:100%;object-fit:contain}.page{padding:4vw;display:flex;flex-direction:column;justify-content:space-between;gap:34px}.page .nav{border-top:1px solid;padding-top:20px}.page h3{font-size:clamp(72px,7vw,170px);margin:22px 0}.page p{font-size:clamp(18px,1.55vw,32px);max-width:32em;line-height:1.36;word-break:keep-all;white-space:pre-line}.page .line{font-weight:bold}.page small{font-size:14px}.close{font-size:24px}.page p:lang(en):first-letter{float:left;font:3em/.91 Spire;margin-right:4px}
+@media(max-width:760px){body{--pad:5vw}header{height:62px;font-size:12px}header a:first-child.logo{width:82px}nav{gap:14px}nav a:first-child{display:none}.lang{gap:6px}.entry{height:60svh;min-height:360px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;font-size:17px;padding-bottom:22px}h1{grid-column:1/3;grid-row:1;margin:auto;width:min(73vw,42svh)}.gallery{grid-template-columns:1fr 1fr;gap:0 3vw}.labels{height:58px;gap:7px;font-size:10px;line-height:1.08}.labels b{font-size:26px}.labels i{font-size:16px}.story{margin:100px auto}.events .line{align-items:start;flex-direction:column;gap:12px}.events .line span,.foot{font-size:12px}summary{padding:14px 0}.spread{display:block}.art img{position:static;height:55svh}.page{padding:6vw}.close{position:fixed;right:15px;top:15px;background:var(--paper);width:40px;height:40px}.page h3{font-size:16vw}.page p{line-height:1.5}.end{padding:6vw 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="t" d="M0 25V0H54V25L44 10H34V90L42 100H12L20 90V10H10Z"/>
+<path id="e" d="M0 0H48V24L38 10H21V44H34L41 35V63L34 54H21V90H38L48 75V100H0L7 91V9Z"/>
+<g id="other">
+<use href="#t"/><path d="M58 0H89L81 10V42H126V10L118 0H149L141 10V90L149 100H118L126 90V52H81V90L89 100H58L66 90V10Z"/>
+<use href="#e" x="153"/>
+<path fill-rule="evenodd" d="M43 110C99 110 98 244 43 244S-12 110 43 110M43 117C9 117 10 237 43 237S76 117 43 117"/>
+<use href="#t" transform="translate(90 113) scale(1.32 1.29)"/>
+<path d="M167 113H199L191 123V169H226V10L218 0H250L242 10V232L250 242H218L226 232V181H191V232L199 242H167L175 232V123Z"/>
+<path d="M256 0H316V32L301 12H279V111H300L309 100V134L300 123H279V230H301L316 207V242H256L263 232V10Z"/>
+<path fill-rule="evenodd" d="M322 0H353Q391 0 391 57Q391 101 370 112L393 232L401 242H379L356 117H345V232L353 242H322L330 232V10ZM345 10V107H353Q374 107 374 57Q374 10 352 10Z"/>
+</g>
+<g id="stage">
+<path d="M67 6L61 28Q50 8 35 8C11 8 13 33 33 59L53 85C83 125 58 162 2 141L9 116Q21 140 37 140C57 140 58 113 42 92L17 59C-10 23 12 -14 67 6Z"/>
+<use href="#t" transform="translate(73 2) scale(1.45 1.44)"/>
+<path fill-rule="evenodd" d="M143 146L152 136L185 2H195L231 136L240 146H205L212 136L204 102H172L164 136L172 146ZM174 93H202L188 35Z"/>
+<path d="M320 136C264 172 235 123 235 76C235 21 264 -15 313 6V39Q300 8 285 9C245 9 245 140 286 140Q296 140 303 131V84L294 74H329L320 84Z"/>
+<use href="#e" transform="translate(337 2) scale(1.31 1.44)"/>
+</g>
+<g id="wide"><use href="#other"/><use href="#stage" transform="translate(431 0) scale(1.4 1.65)"/></g>
+</defs></svg>
+<header><a href="#" class="logo" aria-label="The Other Stage"><svg viewBox="-1 -3 996 250"><use href="#wide"/></svg></a><nav><a href="#story">Our Stage</a><a href="#scenes">Scenes</a><a href="#events">Pop-up</a></nav><div class="lang"><button class="active">EN</button><button>KR</button></div></header>
+<main><section class="entry"><span>Step inside.</span><h1 aria-label="The Other Stage"><svg viewBox="-2 -2 405 403"><use href="#other"/><use href="#stage" y="253"/></svg></h1><span>The stage is yours.</span></section>
+<section id="scenes" class="gallery" aria-label="Four scenes"></section>
+<section class="story" id="story"><small>OUR STAGE</small><p></p><p></p></section>
+<section class="events" id="events"><div class="line"><h2>POP-UP EVENT</h2><span>2026. 12. 17 — 12. 27</span></div><div id="list"></div></section></main>
+<footer><div class="foot"><span>THE OTHER STAGE × RESCENE</span><a href="#">Back to top ↑</a></div><svg class="end" viewBox="-1 -3 996 250"><use href="#wide"/></svg><div class="foot"><span>Independent pop-up study</span><span>ODDLY LOVELY</span></div></footer>
+<dialog aria-labelledby="title"><div class="spread"><div class="art"><img alt=""></div><div class="page"><div class="line"><span id="number"></span><button class="close" aria-label="Close">×</button></div><div><small>Eau de Parfum</small><h3 id="title"></h3><p id="copy"></p><small id="song"></small></div><div class="nav"><button id="prev">← Previous scene</button><button id="next">Next scene →</button></div></div></div></dialog><script>
+const $=s=>document.querySelector(s), dialog=$('dialog')
+let kr=0,index=0
+const images=['1.jpg','2.jpg','3.jpg','4.png']
+const scenes=[
+['S♥METHING BERRY SPECIAL','MVP','A little celebration of making it through the day. No occasion? We’ll make one.','오늘을 보낸 당신에게 작은 축하를. 기념일은 지금 만들면 되죠.'],
+['NICE TO MEET ME','Inside Out','Say hello to a side of yourself you haven’t met yet. Turns out, you’re your own type.','몰랐던 나를 만나고, 슬쩍 마음에 드는 기분. 알고 보니, 내가 내 취향이었네요.'],
+['AFTERNOON TEASE','New World','One quick cup of tea. A conversation that goes wonderfully off-topic. Another cup, then?','차 한 잔 마시려던 오후가 엉뚱한 수다로 자꾸 길어집니다. 차는 다 마셨는데, 이야기는 아직 남았네요.'],
+['BED IDEA','Cotton Candy','A day off, and you’re staying under the covers a little longer. Your bed. Your checkout time.','쉬는 날 아침, 이불 속에서 조금 더 뒹굴기로 합니다. 내 침대니까, 체크아웃은 조금 늦게.']]
+const info=[
+['A Scented Bloom','꽃 시향지 이벤트','Visitors who shared a pop-up photo on Instagram with the event tags received a flower-shaped scent strip.','팝업에서 찍은 사진을 지정 해시태그와 계정 태그를 포함해 인스타그램 피드에 올리면 꽃 시향지를 증정하는 이벤트.'],
+['Lucky Draw','럭키드로우','One ticket for every KRW 50,000 spent on fragrance, up to ten tickets. One winner per day for eleven days.','향수 구매 금액 5만 원당 추첨권 1매, 최대 10매까지 증정. 11일간 매일 한 명씩 추첨.'],
+['Special Gift','구매 고객 증정','10 mL — A randomly selected 2.7 mL miniature.\n50 mL — A pocket mirror, a miniature and a shopping bag. Only the highest qualifying offer applies.','10 mL 구매 시 2.7 mL 미니 향수 랜덤 1종 증정.\n50 mL 구매 시 손거울, 미니 향수와 쇼핑백 증정. 한 번의 결제에 가장 큰 혜택 하나만 적용.'],
+['5% Off In-Store','신규 회원 가입 혜택','New online members could show their sign-up confirmation before checkout for 5% off at the pop-up.','온라인 스토어 신규 가입 후 결제 전 가입 완료 화면을 제시하면 팝업스토어에서 5% 할인.']]
+scenes.forEach(([name],i)=>{let b=document.createElement('button');b.className='tile';b.innerHTML='<span class="labels"><b>0'+(i+1)+'</b><span>'+name+'</span><i>↗</i></span><span class="photo p'+i+'"><img alt="" src="'+images[i]+'"></span>';b.onclick=()=>{show(i);dialog.showModal()};$('#scenes').append(b)})
+function show(i){index=(i+4)%4;let s=scenes[index];$('.art img').src=images[index];$('.art img').alt=s[0];$('#number').textContent='Scene 0'+(index+1);$('#title').textContent=s[0];$('#copy').textContent=s[2+kr];$('#song').textContent='RESCENE  /  '+s[1];dialog.scrollTop=0}
+$('#next').onclick=()=>show(index+1);$('#prev').onclick=()=>show(index-1);$('.close').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+function language(k){kr=k;document.documentElement.lang=k?'ko':'en';document.querySelectorAll('.lang button').forEach((b,i)=>{b.classList.toggle('active',i===k);b.setAttribute('aria-pressed',i===k);b.onclick=()=>language(i)})
+$('.story p').textContent=k?'디아스는 장면을 향으로 옮기고, 향마다 하나의 무대를 만듭니다. 익숙한 순간을 조금 더 가까이 들여다보면 어딘가 묘하게 사랑스러운 이야기가 펼쳐집니다.':'THE OTHER STAGE turns scenes into fragrance, giving each scent a stage of its own. Look a little closer at the familiar, and something oddly lovely begins to unfold.'
+$('.story p+p').textContent=k?'첫 무대의 뮤즈는 리센느. 네 곡이 네 가지 향으로, 그다음 장면은 당신의 것.':'For our opening act, RESCENE is our muse. Four songs become four scents. The next scene is yours.'
+$('#list').innerHTML=info.map((s,i)=>'<details><summary><b>0'+(i+1)+'</b>'+s[k]+'</summary><p style="white-space:pre-line">'+s[k+2]+'</p></details>').join('')
+$('#prev').textContent=k?'← 이전 장면':'← Previous scene';$('#next').textContent=k?'다음 장면 →':'Next scene →'}
+language(0)
+</script></html>
+
